@@ -1,0 +1,80 @@
+:root{
+  --bg:#1a1a1a;
+  --accent:#1abc9c;
+}
+
+/* Top right image */
+.top-right-img {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 140px;
+  height: auto;
+  z-index: 10;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url('type manually pic.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* dark overlay to dull background so text pops */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: -1;
+}
+
+header {
+  padding: 50px 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#animated-heading span {
+  display:inline-block;
+  opacity:0;
+  transform:translateX(-40px) scale(.95);
+  color:var(--accent);
+  animation: slidePop .6s forwards cubic-bezier(.68,-.55,.27,1.55);
+}
+#animated-heading span:nth-child(1){ animation-delay:0s; }
+#animated-heading span:nth-child(2){ animation-delay:.15s; }
+#animated-heading span:nth-child(3){ animation-delay:.3s; }
+#animated-heading span:nth-child(4){ animation-delay:.45s; }
+#animated-heading span:nth-child(5){ animation-delay:.6s; }
+@keyframes slidePop{ to{opacity:1; transform:translateX(0) scale(1);} }
+
+header p{
+  font-size:1.05rem;
+  max-width:760px;
+  color:#e6f0ef;
+  line-height:1.6;
+  opacity:1;
+  margin-top:12px;
+}
+
+.btn-container {
+  text-align:center;
+  margin:40px 0 80px;
+}
+.btn-editor {
+  display:inline-block;
+  background:var(--accent);
+  color:#fff;
+  padding:12px 26px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:700;
+  box-shadow:0 6px 18px rgba(26,188,156,0.28);
+}
+.btn-editor:hover { background:#16a085; }
